@@ -1502,8 +1502,9 @@
             });
         });
 
-        // Wire up quick suggestion chips (Exhibition demo mode)
-        chips.forEach((chip) => {
+        // Wire up quick suggestion chips AND hero starter cards (Exhibition demo mode)
+        const starterCards = document.querySelectorAll(".starter-card");
+        [...chips, ...starterCards].forEach((chip) => {
             chip.addEventListener("click", () => {
                 const q = chip.getAttribute("data-query");
                 if (q && queryEl) {
@@ -1513,6 +1514,37 @@
                 }
             });
         });
+
+        // Daylight Light-first theme toggle (default = light; optional dark toggle)
+        const themeBtn = document.getElementById("theme-toggle-btn");
+        const themeIcon = document.getElementById("theme-toggle-icon");
+        const applyTheme = (mode) => {
+            const isDark = mode === "dark";
+            document.documentElement.dataset.theme = isDark ? "dark" : "light";
+            if (themeIcon) themeIcon.textContent = isDark ? "☀️" : "🌙";
+        };
+        let savedTheme = "light";
+        try {
+            const stored = window.localStorage && window.localStorage.getItem("agrirag_theme");
+            if (stored === "dark" || stored === "light") savedTheme = stored;
+        } catch (_) {
+            /* ignore storage errors */
+        }
+        applyTheme(savedTheme);
+        if (themeBtn) {
+            themeBtn.addEventListener("click", () => {
+                const next =
+                    document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+                applyTheme(next);
+                try {
+                    if (window.localStorage) {
+                        window.localStorage.setItem("agrirag_theme", next);
+                    }
+                } catch (_) {
+                    /* ignore */
+                }
+            });
+        }
 
         // Kick off status polling. The first call also acts as our
         // "page is alive" check — if /api/status 5xx's, the pill

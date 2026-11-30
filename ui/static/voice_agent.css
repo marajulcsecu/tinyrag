@@ -1,5 +1,6 @@
-/* Dedicated stylesheet for AgriRAG Voice Agent Overlay (loaded independently
- * from style.css so mobile browsers never serve stale cached CSS). */
+/* Dedicated stylesheet for AgriRAG Voice Agent Overlay — Fresh Daylight Theme
+ * (Matches outdoor rural farmer visibility + emerald topbar reference mockup,
+ *  with automatic dark-mode adaptation when [data-theme="dark"] is toggled). */
 
 body.va-open {
     overflow: hidden;
@@ -16,12 +17,17 @@ body.va-open {
     z-index: 300;
     display: flex;
     flex-direction: column;
-    background: linear-gradient(180deg, #0b141b 0%, #0e1a22 52%, #0a1016 100%);
-    color: #ecf2f8;
+    background: linear-gradient(180deg, #eef7f2 0%, #ffffff 52%, #edf6f1 100%);
+    color: #12241c;
     height: 100dvh;
     max-height: 100dvh;
     overflow: hidden;
     animation: vaFadeIn 0.18s ease-out;
+}
+
+:root[data-theme="dark"] .va-overlay {
+    background: linear-gradient(180deg, #0b141b 0%, #0e1a22 52%, #0a1016 100%);
+    color: #ecf2f8;
 }
 
 @keyframes vaFadeIn {
@@ -34,9 +40,10 @@ body.va-open {
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 12px 16px;
-    background: linear-gradient(90deg, #0a5c46 0%, #0d6e54 100%);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 12px 18px;
+    background: linear-gradient(90deg, #0b6347 0%, #0f7a58 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 3px 12px rgba(11, 99, 71, 0.18);
     flex-shrink: 0;
 }
 
@@ -48,38 +55,43 @@ body.va-open {
 }
 
 .va-brand .brand-logo {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.34);
     color: #ffffff;
+    box-shadow: none;
 }
 
 .va-title {
-    font-size: 16px;
-    font-weight: 700;
+    font-size: 16.5px;
+    font-weight: 800;
     color: #ffffff;
     line-height: 1.2;
 }
 
 .va-engine-badge {
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 500;
-    color: rgba(236, 253, 245, 0.9);
+    color: rgba(236, 253, 245, 0.92);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
 .va-close-btn {
-    background: rgba(0, 0, 0, 0.26);
-    border: 1px solid rgba(255, 255, 255, 0.26);
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.36);
     color: #ffffff;
-    padding: 6px 12px;
+    padding: 6px 13px;
     border-radius: 999px;
     font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 12.5px;
+    font-weight: 700;
     cursor: pointer;
     flex-shrink: 0;
+    transition: background 0.15s ease;
+}
+.va-close-btn:hover {
+    background: rgba(255, 255, 255, 0.28);
 }
 
 .va-stage {
@@ -89,8 +101,8 @@ body.va-open {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 14px;
-    padding: 14px 16px 8px;
+    gap: 15px;
+    padding: 16px 18px 8px;
     width: 100%;
     max-width: 540px;
     margin: 0 auto;
@@ -104,16 +116,25 @@ body.va-open {
 
 .va-status-text {
     margin: 0;
-    font-size: 22px;
-    font-weight: 700;
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f241b;
+    letter-spacing: -0.25px;
+}
+
+:root[data-theme="dark"] .va-status-text {
     color: #f8fafc;
 }
 
 .va-status-sub {
     margin: 5px 0 0;
-    font-size: 13px;
+    font-size: 13.5px;
+    color: #4d6359;
+    line-height: 1.5;
+}
+
+:root[data-theme="dark"] .va-status-sub {
     color: #94a3b8;
-    line-height: 1.48;
 }
 
 .va-secure-actions {
@@ -144,16 +165,22 @@ body.va-open {
 }
 
 .va-secure-btn-usb {
-    background: #10b981;
-    color: #052e16;
-    border: 1.5px solid #6ee7b7;
-    box-shadow: 0 4px 16px rgba(16, 185, 129, 0.32);
+    background: #0f7655;
+    color: #ffffff;
+    border: 1.5px solid #0b5e43;
+    box-shadow: 0 4px 14px rgba(15, 118, 85, 0.25);
 }
 
 .va-secure-btn-https {
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1.5px solid #7dd3fc;
+}
+
+:root[data-theme="dark"] .va-secure-btn-https {
     background: rgba(14, 165, 233, 0.16);
     color: #7dd3fc;
-    border: 1.5px solid rgba(56, 189, 248, 0.55);
+    border-color: rgba(56, 189, 248, 0.55);
 }
 
 @keyframes vaAttentionShake {
@@ -168,49 +195,70 @@ body.va-open {
 
 .va-wave-stage {
     width: 100%;
-    max-width: 320px;
-    height: 92px;
+    max-width: 340px;
+    height: 96px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 20px;
-    background: rgba(16, 185, 129, 0.06);
-    border: 1px solid rgba(16, 185, 129, 0.22);
+    border-radius: 22px;
+    background: #ffffff;
+    border: 1.5px solid #cde4d8;
+    box-shadow: 0 6px 20px rgba(15, 118, 85, 0.08);
     flex-shrink: 0;
     transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
+:root[data-theme="dark"] .va-wave-stage {
+    background: rgba(16, 185, 129, 0.06);
+    border-color: rgba(16, 185, 129, 0.22);
+}
+
 .va-wave-stage.is-listening {
-    background: rgba(16, 185, 129, 0.11);
-    border-color: rgba(16, 185, 129, 0.58);
-    box-shadow: 0 0 26px rgba(16, 185, 129, 0.22);
+    background: #f0fbf5;
+    border-color: #0f7655;
+    box-shadow: 0 0 24px rgba(15, 118, 85, 0.2);
 }
 
 .va-wave-stage.is-thinking {
-    background: rgba(14, 165, 233, 0.09);
-    border-color: rgba(14, 165, 233, 0.48);
-    box-shadow: 0 0 22px rgba(14, 165, 233, 0.18);
+    background: #f0f9ff;
+    border-color: #0284c7;
+    box-shadow: 0 0 22px rgba(2, 132, 199, 0.18);
 }
 
 .va-wave-stage.is-speaking {
-    background: rgba(52, 211, 153, 0.11);
-    border-color: rgba(52, 211, 153, 0.58);
-    box-shadow: 0 0 26px rgba(52, 211, 153, 0.24);
+    background: #ecfdf5;
+    border-color: #059669;
+    box-shadow: 0 0 24px rgba(5, 150, 105, 0.22);
+}
+
+:root[data-theme="dark"] .va-wave-stage.is-listening,
+:root[data-theme="dark"] .va-wave-stage.is-speaking {
+    background: rgba(16, 185, 129, 0.12);
+}
+:root[data-theme="dark"] .va-wave-stage.is-thinking {
+    background: rgba(14, 165, 233, 0.1);
 }
 
 #va-waveform {
     width: 100%;
-    height: 86px;
+    height: 88px;
     display: block;
 }
 
 .va-transcript-card,
 .va-reply-card {
     width: 100%;
-    background: rgba(22, 31, 43, 0.94);
-    border: 1px solid #222e3c;
+    background: #ffffff;
+    border: 1px solid #d5e3db;
     border-radius: 16px;
-    padding: 12px 14px;
+    padding: 13px 15px;
+    box-shadow: 0 6px 22px rgba(15, 42, 30, 0.07);
+}
+
+:root[data-theme="dark"] .va-transcript-card,
+:root[data-theme="dark"] .va-reply-card {
+    background: rgba(22, 31, 43, 0.94);
+    border-color: #222e3c;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
 }
 
@@ -226,38 +274,59 @@ body.va-open {
 
 .va-transcript-label,
 .va-reply-header span {
-    font-size: 11.5px;
-    font-weight: 600;
+    font-size: 12px;
+    font-weight: 700;
+    color: #51665c;
+}
+
+:root[data-theme="dark"] .va-transcript-label,
+:root[data-theme="dark"] .va-reply-header span {
     color: #8b9bb0;
 }
 
 .va-correction-badge {
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
+    color: #065f46;
+    background: #e6f5ee;
+    border: 1px solid rgba(15, 118, 85, 0.34);
+    padding: 2px 9px;
+    border-radius: 999px;
+}
+
+:root[data-theme="dark"] .va-correction-badge {
     color: #6ee7b7;
     background: rgba(16, 185, 129, 0.16);
-    border: 1px solid rgba(16, 185, 129, 0.38);
-    padding: 2px 8px;
-    border-radius: 999px;
 }
 
 .va-transcript-input {
     width: 100%;
     resize: none;
-    background: rgba(11, 15, 20, 0.78);
-    color: #f8fafc;
-    border: 1px solid rgba(148, 163, 184, 0.26);
+    background: #f7faf8;
+    color: #12241c;
+    border: 1.5px solid #cbdcd2;
     border-radius: 12px;
     padding: 10px 12px;
     font-family: inherit;
-    font-size: 15.5px;
+    font-size: 16px;
     line-height: 1.5;
     outline: none;
 }
 
+:root[data-theme="dark"] .va-transcript-input {
+    background: rgba(11, 15, 20, 0.78);
+    color: #f8fafc;
+    border-color: rgba(148, 163, 184, 0.26);
+}
+
 .va-transcript-input:focus {
-    border-color: #10b981;
-    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+    border-color: #0f7655;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(15, 118, 85, 0.15);
+}
+
+:root[data-theme="dark"] .va-transcript-input:focus {
+    background: rgba(11, 15, 20, 0.92);
 }
 
 .va-countdown-wrap {
@@ -270,22 +339,31 @@ body.va-open {
 .va-countdown-track {
     width: 100%;
     height: 6px;
-    background: rgba(255, 255, 255, 0.1);
+    background: #e2ede7;
     border-radius: 999px;
     overflow: hidden;
+}
+
+:root[data-theme="dark"] .va-countdown-track {
+    background: rgba(255, 255, 255, 0.1);
 }
 
 .va-countdown-bar {
     height: 100%;
     width: 100%;
-    background: linear-gradient(90deg, #10b981, #34d399);
+    background: linear-gradient(90deg, #0f7655, #10b981);
     border-radius: 999px;
 }
 
 .va-countdown-label {
     font-size: 11.5px;
-    color: #6ee7b7;
+    font-weight: 600;
+    color: #065f46;
     text-align: center;
+}
+
+:root[data-theme="dark"] .va-countdown-label {
+    color: #6ee7b7;
 }
 
 .va-transcript-actions {
@@ -296,32 +374,51 @@ body.va-open {
 
 .va-retry-btn,
 .va-view-chat-btn {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid #222e3c;
-    color: #ecf2f8;
+    background: #f3f8f5;
+    border: 1px solid #c9dcd1;
+    color: #163024;
     padding: 5px 12px;
     border-radius: 999px;
     font-family: inherit;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.va-retry-btn:hover,
+.va-view-chat-btn:hover {
+    background: #e6f5ee;
+    border-color: #0f7655;
+    color: #065f46;
+}
+
+:root[data-theme="dark"] .va-retry-btn,
+:root[data-theme="dark"] .va-view-chat-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: #222e3c;
+    color: #ecf2f8;
 }
 
 .va-reply-text {
     margin: 0;
     font-size: 14.5px;
-    line-height: 1.65;
-    color: #e2e8f0;
-    max-height: 140px;
+    line-height: 1.68;
+    color: #1e3329;
+    max-height: 145px;
     overflow-y: auto;
+}
+
+:root[data-theme="dark"] .va-reply-text {
+    color: #e2e8f0;
 }
 
 .va-controls {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 40px;
-    padding: 12px 20px calc(22px + env(safe-area-inset-bottom, 0px));
+    gap: 44px;
+    padding: 12px 20px calc(24px + env(safe-area-inset-bottom, 0px));
     flex-shrink: 0;
 }
 
@@ -333,8 +430,8 @@ body.va-open {
 }
 
 .va-circle-btn {
-    width: 80px;
-    height: 80px;
+    width: 82px;
+    height: 82px;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -355,37 +452,51 @@ body.va-open {
 }
 
 .va-circle-primary {
+    background: #ffffff;
+    border: 2.5px solid #0f7655;
+    color: #0f7655;
+    box-shadow: 0 8px 22px rgba(15, 118, 85, 0.18);
+}
+
+.va-circle-primary:hover:not(:disabled) {
+    background: #e6f5ee;
+}
+
+:root[data-theme="dark"] .va-circle-primary {
     background: rgba(16, 185, 129, 0.15);
-    border: 2.5px solid #10b981;
+    border-color: #10b981;
     color: #6ee7b7;
-    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.22);
 }
 
 .va-circle-primary.va-btn-recording {
-    background: #10b981;
-    border-color: #34d399;
-    color: #052e16;
+    background: #0f7655;
+    border-color: #10b981;
+    color: #ffffff;
     animation: vaEmeraldPulse 1.3s infinite;
 }
 
 .va-circle-primary.va-btn-confirm {
-    background: #10b981;
-    border-color: #6ee7b7;
-    color: #052e16;
-    box-shadow: 0 8px 26px rgba(16, 185, 129, 0.38);
+    background: #0f7655;
+    border-color: #0b5e43;
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 118, 85, 0.34);
 }
 
 @keyframes vaEmeraldPulse {
-    0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
-    70%  { box-shadow: 0 0 0 18px rgba(16, 185, 129, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    0%   { box-shadow: 0 0 0 0 rgba(15, 118, 85, 0.55); }
+    70%  { box-shadow: 0 0 0 18px rgba(15, 118, 85, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(15, 118, 85, 0); }
 }
 
 .va-circle-stop {
     background: #dc2626;
-    border: 2.5px solid #f87171;
+    border: 2.5px solid #ef4444;
     color: #ffffff;
-    box-shadow: 0 8px 24px rgba(220, 38, 38, 0.36);
+    box-shadow: 0 8px 22px rgba(220, 38, 38, 0.3);
+}
+
+.va-circle-stop:hover:not(:disabled) {
+    background: #b91c1c;
 }
 
 .va-stop-word {
@@ -397,16 +508,23 @@ body.va-open {
 .va-circle-label {
     font-size: 15.5px;
     font-weight: 700;
+    color: #12241c;
+}
+
+:root[data-theme="dark"] .va-circle-label {
     color: #e2e8f0;
 }
 
-/* Highlight composer mic button on phones */
 @media (max-width: 768px) {
     .btn-mic {
         width: 42px;
         height: 42px;
-        background: rgba(16, 185, 129, 0.14);
-        border-color: rgba(16, 185, 129, 0.5);
-        color: #6ee7b7;
+    }
+    .va-status-text {
+        font-size: 21px;
+    }
+    .va-circle-btn {
+        width: 78px;
+        height: 78px;
     }
 }

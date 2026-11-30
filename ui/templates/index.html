@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#0b0f14">
+    <meta name="theme-color" content="#0f7655">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="AgriRAG">
     <title>{{ title | default("AgriRAG (TinyRAG) — বাংলার কৃষি এআই সহায়ক") }}</title>
     <link rel="manifest" href="/static/manifest.json">
     <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/static/style.css">
-    <link rel="stylesheet" href="/static/voice_agent.css?v=24">
+    <link rel="stylesheet" href="/static/voice_agent.css?v=25">
 </head>
 <body>
     <header class="topbar">
@@ -59,6 +59,10 @@
                     <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"></path>
                 </svg>
                 <span id="engine-btn-label">লোকাল ইঞ্জিন</span>
+            </button>
+
+            <button type="button" id="theme-toggle-btn" class="btn-theme-toggle" title="লাইট / ডার্ক থিম পরিবর্তন" aria-label="লাইট বা ডার্ক থিম পরিবর্তন">
+                <span id="theme-toggle-icon" aria-hidden="true">🌙</span>
             </button>
 
             <span class="model-name" id="model-name">—</span>
@@ -146,6 +150,33 @@
                         </div>
                     </div>
                     <p class="welcome-body">ধান, আলু, সবজি, ফল ও মসলা ফসলের রোগ-বালাই, পোকা দমন, অনুমোদিত বালাইনাশকের সঠিক মাত্রা এবং মাঠের আবহাওয়া সম্পর্কে নিচে লিখে অথবা <strong>মাইক্রোফোন বাটনে চাপ দিয়ে বাংলায় কথা বলে</strong> প্রশ্ন করুন।</p>
+                    <div class="welcome-badges">
+                        <span class="welcome-badge">📚 BRRI · BARI · DAE প্রামাণ্য নির্দেশিকা</span>
+                        <span class="welcome-badge">🎙️ বাংলা ভয়েস-টু-ভয়েস সহায়তা</span>
+                        <span class="welcome-badge">🌦️ লাইভ মাঠ সেন্সর ও ঝুঁকি বিশ্লেষণ</span>
+                    </div>
+                    <div class="welcome-grid" aria-label="দ্রুত শুরুর কৃষি প্রশ্ন">
+                        <button type="button" class="starter-card" data-query="ধান গাছের গোড়া পচে যাচ্ছে এবং গাছ বসে যাচ্ছে (কারেন্ট পোকা), এখন কী করব?">
+                            <span class="starter-card-tag">🌾 ধান ও বালাই দমন</span>
+                            <span class="starter-card-title">ধানের কারেন্ট পোকা (BPH) প্রতিকার</span>
+                            <span class="starter-card-desc">BRRI অনুমোদিত কীটনাশক, সঠিক ডোজ ও পানি নিষ্কাশন</span>
+                        </button>
+                        <button type="button" class="starter-card" data-query="আলুর মড়ক বা লেট ব্লাইট (পাতা ঝলসানো) রোগ দমনে কোন ছত্রাকনাশক কতটুকু স্প্রে করব?">
+                            <span class="starter-card-tag">🥔 আলু ও ছত্রাকনাশক</span>
+                            <span class="starter-card-title">আলুর মড়ক রোগ (লেট ব্লাইট)</span>
+                            <span class="starter-card-desc">BARI নির্দেশিত ছত্রাকনাশক ও লিটার প্রতি সঠিক মাত্রা</span>
+                        </button>
+                        <button type="button" class="starter-card" data-query="আজকের ধান ও আলু ক্ষেতের তাপমাত্রা, আর্দ্রতা ও মাটির রস কেমন এবং ব্লাস্ট বা মড়ক রোগের ঝুঁকি আছে কি?">
+                            <span class="starter-card-tag">🌦️ মাঠ সেন্সর ও আবহাওয়া</span>
+                            <span class="starter-card-title">আজকের আবহাওয়া ও রোগের ঝুঁকি</span>
+                            <span class="starter-card-desc">তাপমাত্রা ও ৮৫%+ আর্দ্রতার সাথে ব্লাস্ট পূর্বাভাস</span>
+                        </button>
+                        <button type="button" class="starter-card" data-query="জমিতে মাকড়সা ও লেডিবার্ড বিটল (উপকারী পোকা) থাকলে এবং কীটনাশক স্প্রে করার সময় কী কী সতর্কতা মানতে হবে?">
+                            <span class="starter-card-tag">🛡️ নিরাপদ স্প্রে ও IPM</span>
+                            <span class="starter-card-title">উপকারী পোকা ও স্প্রে নিরাপত্তা</span>
+                            <span class="starter-card-desc">DAE অপেক্ষমাণ সময় (PHI) ও বন্ধু পোকা সংরক্ষণ</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -378,7 +409,7 @@
     </footer>
 
     <script src="/static/chat.js" defer></script>
-    <script src="/static/voice_agent.js?v=24" defer></script>
+    <script src="/static/voice_agent.js?v=25" defer></script>
     <script src="/static/status.js" defer></script>
 </body>
 </html>

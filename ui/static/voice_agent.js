@@ -345,13 +345,14 @@
             const gap = (w - barCount * barWidth) / (barCount + 1);
             const maxBarHeight = h * 0.82;
 
-            let color = "#10b981";
+            const isDark = document.documentElement.dataset.theme === "dark";
+            let color = isDark ? "#10b981" : "#0f7655";
             if (state === "transcribing" || state === "thinking") {
-                color = "#38bdf8";
+                color = isDark ? "#38bdf8" : "#0284c7";
             } else if (state === "speaking") {
-                color = "#34d399";
+                color = isDark ? "#34d399" : "#059669";
             } else if (state === "review" || state === "idle") {
-                color = "#64748b";
+                color = isDark ? "#64748b" : "#94a3b8";
             }
             ctx.fillStyle = color;
 
